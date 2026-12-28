@@ -2,3 +2,19 @@ allowBuilds:
   "@parcel/watcher": true
   esbuild: true
   vue-demi: true
+
+minimumReleaseAgeExclude:
+  - '@intlify/core-base@11.7.1'
+  - '@intlify/devtools-types@11.7.1'
+  - '@intlify/message-compiler@11.7.1'
+  - '@intlify/shared@11.7.1'
+  - vue-i18n@11.7.1
+
+# Security floors for transitive packages whose parents still pin a vulnerable range.
+overrides:
+  # test, lint and release tooling pins the previous majors
+  'glob@>=11': ^14.0.6
+  'minimatch@>=10': ^11.0.8
+  css-what: ^8.1.0
+  domutils: ^4.1.0
+  decode-uri-component: ^0.5.1
